@@ -114,18 +114,18 @@ footer b { color: #ff5f56; }
   </div>
 
   <div class="download-section">
-    <!-- Butonlar artık app.html yerine direkt kurulumu tetikleyecek -->
-    <button class="dl-btn" onclick="installApp()">
+    <!-- DİKKAT: Burası artık app.html yerine .zip dosyasını indiriyor -->
+    <a href="Worli-Trader.zip" download class="dl-btn">
       <div class="dl-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5l5 5 5-5m-5 5V3"/></svg></div>
       <div class="dl-text"><span>PC / MAC</span><span>Bilgisayara İndir</span></div>
       <div class="device-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
-    </button>
+    </a>
 
-    <button class="dl-btn" onclick="installApp()">
+    <a href="Worli-Trader.zip" download class="dl-btn">
       <div class="dl-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5l5 5 5-5m-5 5V3"/></svg></div>
       <div class="dl-text"><span>iOS / ANDROID</span><span>Telefon / Tablet</span></div>
       <div class="device-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
-    </button>
+    </a>
   </div>
 
   <a href="https://abc2365.github.io/Worli-Trade/" target="_blank" class="live-site-btn">
@@ -156,30 +156,6 @@ const lightboxImg = document.getElementById('lightbox-img');
 function openLightbox(imgSrc) { lightboxImg.src = imgSrc; lightbox.classList.add('on'); }
 function closeLightbox() { lightbox.classList.remove('on'); }
 lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-
-// 3. ASIL OLAY: Direkt İndirme (PWA Kurulum Motorunu Tetikleme)
-let deferredPrompt;
-
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-});
-
-function installApp() {
-  if (deferredPrompt) {
-    // Tarayıcının kurulum penceresini aç
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then((choiceResult) => {
-      if (choiceResult.outcome === 'accepted') {
-        console.log('Uygulama yüklendi');
-      }
-      deferredPrompt = null;
-    });
-  } else {
-    // Eğer tarayıcı desteklemiyorsa veya zaten yüklüyse, uygulamanın kendisine gönder
-    window.location.href = 'app.html';
-  }
-}
 </script>
 
 </body>
