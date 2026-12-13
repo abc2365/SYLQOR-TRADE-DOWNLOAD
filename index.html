@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Worli-Trade | İndir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --text: #ffffff;
+  --muted: #888888;
+  --accent: #7a1010; /* Koyu Kırmızı */
+  --accent-glow: rgba(122, 16, 16, 0.5);
+  --discord: #5865F2;
+  --btn-green: #2ebd85;
+  --btn-green-hover: #25a071;
+  --border: #1c1c1c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+/* 4. MODERN MOUSE (İMLEÇ) TASARIMI */
+body, a, button {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="rgba(46,189,133,0.8)" stroke="white" stroke-width="2"/></svg>') 12 12, auto;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(circle at 100% 50%, var(--accent-glow) 0%, transparent 40%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* ÖZEL HOVER İMLEÇLERİ */
+.slider-container img:hover, .gallery-arrow:hover {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="white" stroke-width="2"/><path d="M12 8v8m-4-4h8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>') 16 16, zoom-in !important;
+}
+.dl-btn:hover, .discord-btn:hover {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="rgba(46,189,133,0.8)" stroke="white" stroke-width="2"/></svg>') 16 16, pointer !important;
+}
+
+/* 1. SİNEMATİK AÇILIŞ */
+#splash-screen {
+  position: fixed; inset: 0; background: #000; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 1s ease-in-out, visibility 1s;
+}
+#splash-screen.hide { opacity: 0; visibility: hidden; }
+#splash-screen img {
+  width: 150px; height: auto; border-radius: 20%;
+  animation: pulseLogo 2s infinite alternate;
+}
+@keyframes pulseLogo {
+  0% { filter: drop-shadow(0 0 10px rgba(255,255,255,0.1)); transform: scale(0.95); }
+  100% { filter: drop-shadow(0 0 30px rgba(46, 189, 133, 0.4)); transform: scale(1.05); }
+}
+
+/* ANA İÇERİK */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out 0.5s;
+  min-height: 100vh;
+}
+.container.show { opacity: 1; }
+
+.main-logo { width: 90px; border-radius: 20%; margin-bottom: 15px; filter: drop-shadow(0 0 20px rgba(255,255,255,0.2)); }
+
+/* 3. BAŞLIK EFEKTİ (Beyaz Buzlu Cam Arka Plan) */
+h1 { 
+  font-size: 42px; 
+  font-weight: 800; 
+  letter-spacing: 4px; 
+  margin-bottom: 25px; 
+  text-transform: uppercase; 
+  color: #fff;
+  padding: 10px 30px;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+h1:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+  cursor: crosshair;
+}
+
+/* DİSCORD BUTONU */
+.discord-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(88, 101, 242, 0.1); border: 1px solid var(--discord);
+  color: var(--text); padding: 10px 20px; border-radius: 12px;
+  text-decoration: none; font-weight: 700; font-size: 16px;
+  margin-bottom: 40px; transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+.discord-btn::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: skewX(-20deg); animation: shine 3s infinite;
+}
+@keyframes shine { 0% { left: -100%; } 20% { left: 100%; } 100% { left: 100%; } }
+.discord-btn:hover { background: var(--discord); box-shadow: 0 0 30px rgba(88, 101, 242, 0.6); transform: translateY(-3px); }
+.discord-btn svg { width: 24px; height: 24px; fill: #fff; }
+
+/* 1. YATAY GALERİ VE OKLAR */
+.gallery-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+}
+.slider-container {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  width: 100%;
+  padding: 10px 40px; /* Oklar için boşluk */
+  scrollbar-width: none; 
+}
+.slider-container::-webkit-scrollbar { display: none; }
+
+.slider-container img {
+  height: 260px;
+  width: auto;
+  border-radius: 12px;
+  border: 1px solid #333;
+  scroll-snap-align: center;
+  object-fit: cover;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  transition: border-color 0.3s, transform 0.3s;
+}
+.slider-container img:hover { border-color: #fff; transform: scale(1.02); }
+
+/* Galeri Okları */
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.8);
+  border: 1px solid #444;
+  color: #fff;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+  font-size: 20px;
+  transition: all 0.2s;
+}
+.gallery-arrow:hover { background: #fff; color: #000; border-color: #fff; }
+.arrow-left { left: -10px; }
+.arrow-right { right: -10px; }
+
+/* 2. BÜYÜTME (LIGHTBOX) EKRANI */
+#lightbox {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 10000;
+  display: none; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.3s;
+  backdrop-filter: blur(5px);
+}
+#lightbox.on { display: flex; opacity: 1; }
+#lightbox img {
+  max-width: 95vw; max-height: 90vh;
+  border-radius: 12px; border: 2px solid #333;
+  box-shadow: 0 0 50px rgba(255,255,255,0.1);
+  transform: scale(0.9); transition: transform 0.3s;
+}
+#lightbox.on img { transform: scale(1); }
+.close-lightbox {
+  position: absolute; top: 20px; right: 20px;
+  background: #fff; color: #000; width: 40px; height: 40px;
+  border-radius: 50%; border: none; font-size: 20px; font-weight: bold;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+
+/* İNDİRME BUTONLARI */
+.download-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 30px;
+}
+.dl-btn {
+  background: var(--btn-green);
+  color: #000;
+  border: none;
+  border-radius: 16px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+.dl-btn:hover {
+  background: var(--btn-green-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(46, 189, 133, 0.4);
+}
+.dl-btn:active { transform: scale(0.97); }
+.dl-icon { width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; }
+.dl-icon svg { width: 28px; height: 28px; fill: #000; }
+.dl-text { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.dl-text span:first-child { font-size: 11px; font-weight: 700; text-transform: uppercase; opacity: 0.7; }
+.dl-text span:last-child { font-size: 16px; font-weight: 800; }
+.device-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+.device-icon svg { width: 32px; height: 32px; fill: none; stroke: #000; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+footer { text-align: center; color: var(--muted); font-size: 12px; max-width: 600px; line-height: 1.5; }
+footer b { color: #ff5f56; }
+
+@media(max-width: 768px) {
+  h1 { font-size: 28px; padding: 5px 15px; }
+  .slider-container img { height: 200px; }
+  .download-section { grid-template-columns: 1fr; }
+  .dl-btn { flex-direction: row; } 
+  .dl-text { text-align: left; align-items: flex-start; margin-left: 10px; }
+  .arrow-left { left: 5px; }
+  .arrow-right { right: 5px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 1. SİNEMATİK AÇILIŞ -->
+<div id="splash-screen">
+  <img src="logo.png" alt="Worli Logo">
+</div>
+
+<!-- 2. BÜYÜTME (LIGHTBOX) EKRANI (Gizli Başlar) -->
+<div id="lightbox">
+  <button class="close-lightbox" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="Büyük Görsel">
+</div>
+
+<!-- 3. ANA İÇERİK -->
+<div class="container" id="main-content">
+  
+  <img class="main-logo" src="logo.png" alt="Worli Logo">
+  <h1>Worli-Trade</h1>
+
+  <a href="https://discord.gg/WQvCx7CCR" target="_blank" class="discord-btn">
+    <svg viewBox="0 0 127.14 96.36"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
+    WORLI-TRADEDİN
+  </a>
+
+  <!-- GALERİ (Oklu ve Kaydırmalı) -->
+  <div class="gallery-wrapper">
+    <button class="gallery-arrow arrow-left" onclick="scrollGallery(-1)">❮</button>
+    
+    <div class="slider-container" id="gallery">
+      <!-- Tıklanınca openLightbox() fonksiyonu çalışır ve resmi büyütür -->
+      <img src="ss1.jpg" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/500x300/111/444?text=Grafik+(ss1)'">
+      <img src="ss2.jpg" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/500x300/111/444?text=Beyaz+Tema+(ss2)'">
+      <img src="ss3.jpg" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/500x300/111/444?text=Arama+(ss3)'">
+      <img src="ss4.jpg" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/500x300/111/444?text=Coinler+(ss4)'">
+    </div>
+
+    <button class="gallery-arrow arrow-right" onclick="scrollGallery(1)">❯</button>
+  </div>
+
+  <!-- İNDİRME BUTONLARI -->
+  <div class="download-section">
+    <button class="dl-btn" id="dlPc">
+      <div class="dl-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5l5 5 5-5m-5 5V3"/></svg>
+      </div>
+      <div class="dl-text">
+        <span>PC / MAC</span>
+        <span>Bilgisayara İndir</span>
+      </div>
+      <div class="device-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+      </div>
+    </button>
+
+    <a href="app.html" class="dl-btn" style="text-decoration:none;">
+      <div class="dl-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5l5 5 5-5m-5 5V3"/></svg>
+      </div>
+      <div class="dl-text">
+        <span>iOS / ANDROID</span>
+        <span>Telefon / Tablet</span>
+      </div>
+      <div class="device-icon">
+        <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+      </div>
+    </a>
+  </div>
+
+  <footer>
+    <p><b>⚠️ Yasal Uyarı:</b> Worli-Trade kesinlikle gerçek al-sat, yatırım yapmanızı önermez. Sadece bilgi, eğitim ve deneme amaçlıdır.</p>
+  </footer>
+
+</div>
+
+<script>
+// 1. Splash Screen
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('splash-screen').classList.add('hide');
+    document.getElementById('main-content').classList.add('show');
+  }, 2000);
+});
+
+// 2. Galeri Okları Çalışması
+function scrollGallery(direction) {
+  const gallery = document.getElementById('gallery');
+  // Fotoğraf genişliği + boşluk kadar (yaklaşık 300px) sağa/sola kaydır
+  gallery.scrollBy({ left: direction * 300, behavior: 'smooth' });
+}
+
+// 3. Fotoğrafı Büyütme (Lightbox)
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+function openLightbox(imgSrc) {
+  lightboxImg.src = imgSrc;
+  lightbox.classList.add('on');
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('on');
+}
+
+// Boşluğa tıklarsa da kapansın
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+// 4. Bilgisayara İndirme Butonu
+let deferredPrompt;
+const dlPcBtn = document.getElementById('dlPc');
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+dlPcBtn.addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') dlPcBtn.style.opacity = '0.5';
+    deferredPrompt = null;
+  } else {
+    window.location.href = 'app.html';
+  }
+});
+</script>
+
+</body>
+</html>
