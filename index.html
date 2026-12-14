@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./logo.png">
 <title>Worli-Trade | İndir</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -119,13 +122,13 @@ footer b { color: #ff5f56; }
 
   <!-- İNDİRME BUTONLARI: ARTIK app.html'E GİTMİYOR, KURULUMU TETİKLİYOR -->
   <div class="download-section">
-    <button onclick="installApp()" class="dl-btn">
+    <button type="button" onclick="installApp('desktop')" class="dl-btn">
       <div class="dl-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5l5 5 5-5m-5 5V3"/></svg></div>
       <div class="dl-text"><span>PC / MAC</span><span>Bilgisayara İndir</span></div>
       <div class="device-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
     </button>
 
-    <button onclick="installApp()" class="dl-btn">
+    <button type="button" onclick="installApp('mobile')" class="dl-btn">
       <div class="dl-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5l5 5 5-5m-5 5V3"/></svg></div>
       <div class="dl-text"><span>iOS / ANDROID</span><span>Telefon / Tablet</span></div>
       <div class="device-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
@@ -168,25 +171,62 @@ function closeLightbox() { lightbox.classList.remove('on'); }
 lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
 
 // === PWA KURULUM MOTORU ===
-let deferredPrompt;
+let deferredPrompt = null;
 
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
+// Tarayıcının sunduğu gerçek PWA kurulum isteğini yakala.
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredPrompt = event;
 });
 
-function installApp() {
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  console.log('Worli-Trader başarıyla kuruldu.');
+});
+
+// Service Worker: GitHub Pages üzerinde HTTPS ile çalışır.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .then((registration) => console.log('Worli Service Worker hazır:', registration.scope))
+      .catch((error) => console.error('Service Worker kaydı başarısız:', error));
+  });
+}
+
+async function installApp(device) {
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  if (isStandalone) {
+    alert('Worli-Trader zaten cihazına kurulmuş.');
+    return;
+  }
+
+  // Chrome, Edge ve destekleyen Android tarayıcılarında kurulum penceresini aç.
   if (deferredPrompt) {
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then((choice) => {
-      if (choice.outcome === 'accepted') {
-        console.log('Uygulama yüklendi');
-      }
-      deferredPrompt = null;
-    });
+    const promptEvent = deferredPrompt;
+    deferredPrompt = null;
+    await promptEvent.prompt();
+    const choice = await promptEvent.userChoice;
+    if (choice && choice.outcome === 'accepted') {
+      console.log('Kullanıcı Worli-Trader kurulumunu kabul etti.');
+    }
+    return;
+  }
+
+  // iOS'ta web sayfası JavaScript ile kurulum penceresi açamaz.
+  if (isIOS) {
+    alert("Worli-Trader'ı ana ekrana eklemek için:\n1. Safari’de bu sayfayı aç.\n2. Paylaş düğmesine dokun.\n3. “Ana Ekrana Ekle” seçeneğini seç.\n4. Ekle’ye dokun.");
+    return;
+  }
+
+  // beforeinstallprompt her tarayıcıda sunulmaz; app.html açmak kurulum değildir.
+  if (device === 'desktop') {
+    alert('Otomatik kurulum penceresi şu anda kullanılamıyor. Chrome veya Edge menüsünden “Worli-Trader’ı yükle” ya da “Uygulamayı yükle” seçeneğini kullan.');
   } else {
-    // Fallback: uygulamayı yeni sekmede aç (sadece desteklenmiyorsa)
-    window.open('app.html', '_blank');
+    alert('Otomatik kurulum penceresi şu anda kullanılamıyor. Android’de Chrome menüsünü açıp “Uygulamayı yükle” veya “Ana ekrana ekle” seçeneğini kullan.');
   }
 }
 </script>
