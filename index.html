@@ -65,7 +65,7 @@ h1:hover { background: rgba(255, 255, 255, 0.9); color: #000; box-shadow: 0 10px
 .device-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
 .device-icon svg { width: 32px; height: 32px; fill: none; stroke: #000; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
-/* YENİ: AÇIKLAMA KUTUSU */
+/* AÇIKLAMA KUTUSU */
 .install-hint {
   display: flex;
   align-items: center;
@@ -138,21 +138,22 @@ footer b { color: #ff5f56; }
     <button class="gallery-arrow arrow-right" onclick="scrollGallery(1)">❯</button>
   </div>
 
+  <!-- BUTONLAR ARTIK app.html'E GİTMİYOR, KURULUMU TETİKLİYOR -->
   <div class="download-section">
-    <a href="app.html" class="dl-btn">
+    <button onclick="installApp()" class="dl-btn">
       <div class="dl-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5l5 5 5-5m-5 5V3"/></svg></div>
       <div class="dl-text"><span>PC / MAC</span><span>Bilgisayara İndir</span></div>
       <div class="device-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
-    </a>
+    </button>
 
-    <a href="app.html" class="dl-btn">
+    <button onclick="installApp()" class="dl-btn">
       <div class="dl-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5l5 5 5-5m-5 5V3"/></svg></div>
       <div class="dl-text"><span>iOS / ANDROID</span><span>Telefon / Tablet</span></div>
       <div class="device-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
-    </a>
+    </button>
   </div>
 
-  <!-- YENİ: KURULUM AÇIKLAMASI -->
+  <!-- KURULUM AÇIKLAMASI -->
   <div class="install-hint">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
     <span><b>Nasıl İndirilir:</b> "İndir"e bastıktan sonra tarayıcın <b>"Yükle"</b> diye soracak. <b>"Yükle"</b>ye bas, uygulama masaüstüne/ana ekranına insin. Logon: <b>Worli-Trader</b></span>
@@ -185,6 +186,29 @@ const lightboxImg = document.getElementById('lightbox-img');
 function openLightbox(imgSrc) { lightboxImg.src = imgSrc; lightbox.classList.add('on'); }
 function closeLightbox() { lightbox.classList.remove('on'); }
 lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+// === PWA KURULUM MOTORU ===
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choice) => {
+      if (choice.outcome === 'accepted') {
+        console.log('Uygulama yüklendi');
+      }
+      deferredPrompt = null;
+    });
+  } else {
+    // Tarayıcı kurulumu desteklemiyorsa uygulamayı aç
+    window.location.href = 'app.html';
+  }
+}
 </script>
 
 </body>
