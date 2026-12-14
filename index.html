@@ -54,7 +54,7 @@ h1:hover { background: rgba(255, 255, 255, 0.9); color: #000; box-shadow: 0 10px
 .close-lightbox { position: absolute; top: 20px; right: 20px; background: #fff; color: #000; width: 40px; height: 40px; border-radius: 50%; border: none; font-size: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
 .download-section { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 100%; max-width: 800px; margin-bottom: 15px; }
-.dl-btn { background: var(--btn-green); color: #000; border: none; border-radius: 16px; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; transition: all 0.3s; text-decoration: none; }
+.dl-btn { background: var(--btn-green); color: #000; border: none; border-radius: 16px; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; transition: all 0.3s; text-decoration: none; width: 100%; }
 .dl-btn:hover { background: var(--btn-green-hover); transform: translateY(-4px); box-shadow: 0 10px 25px rgba(46, 189, 133, 0.4); }
 .dl-btn:active { transform: scale(0.97); }
 .dl-icon { width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; }
@@ -65,28 +65,8 @@ h1:hover { background: rgba(255, 255, 255, 0.9); color: #000; box-shadow: 0 10px
 .device-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
 .device-icon svg { width: 32px; height: 32px; fill: none; stroke: #000; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
-/* AÇIKLAMA KUTUSU */
-.install-hint {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(46, 189, 133, 0.08);
-  border: 1px solid rgba(46, 189, 133, 0.3);
-  border-radius: 12px;
-  padding: 12px 18px;
-  margin-bottom: 30px;
-  max-width: 600px;
-  color: #ccc;
-  font-size: 13px;
-  line-height: 1.5;
-}
-.install-hint svg {
-  width: 20px; height: 20px;
-  stroke: var(--btn-green);
-  fill: none;
-  stroke-width: 2;
-  flex-shrink: 0;
-}
+.install-hint { display: flex; align-items: center; gap: 10px; background: rgba(46, 189, 133, 0.08); border: 1px solid rgba(46, 189, 133, 0.3); border-radius: 12px; padding: 12px 18px; margin-bottom: 30px; max-width: 600px; color: #ccc; font-size: 13px; line-height: 1.5; }
+.install-hint svg { width: 20px; height: 20px; stroke: var(--btn-green); fill: none; stroke-width: 2; flex-shrink: 0; }
 .install-hint b { color: var(--btn-green); }
 
 .live-site-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid #444; color: #fff; padding: 14px 24px; border-radius: 12px; text-decoration: none; font-size: 14px; font-weight: 500; margin-bottom: 30px; transition: all 0.3s ease; }
@@ -100,7 +80,6 @@ footer b { color: #ff5f56; }
   h1 { font-size: 28px; padding: 5px 15px; }
   .slider-container img { height: 200px; }
   .download-section { grid-template-columns: 1fr; }
-  .dl-btn { flex-direction: row; } 
   .dl-text { text-align: left; align-items: flex-start; margin-left: 10px; }
   .arrow-left { left: 5px; } .arrow-right { right: 5px; }
   .install-hint { font-size: 12px; padding: 10px 14px; }
@@ -138,7 +117,7 @@ footer b { color: #ff5f56; }
     <button class="gallery-arrow arrow-right" onclick="scrollGallery(1)">❯</button>
   </div>
 
-  <!-- BUTONLAR ARTIK app.html'E GİTMİYOR, KURULUMU TETİKLİYOR -->
+  <!-- İNDİRME BUTONLARI: ARTIK app.html'E GİTMİYOR, KURULUMU TETİKLİYOR -->
   <div class="download-section">
     <button onclick="installApp()" class="dl-btn">
       <div class="dl-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5l5 5 5-5m-5 5V3"/></svg></div>
@@ -153,15 +132,16 @@ footer b { color: #ff5f56; }
     </button>
   </div>
 
-  <!-- KURULUM AÇIKLAMASI -->
+  <!-- AÇIKLAMA -->
   <div class="install-hint">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
     <span><b>Nasıl İndirilir:</b> "İndir"e bastıktan sonra tarayıcın <b>"Yükle"</b> diye soracak. <b>"Yükle"</b>ye bas, uygulama masaüstüne/ana ekranına insin. Logon: <b>Worli-Trader</b></span>
   </div>
 
-  <a href="https://abc2365.github.io/Worli-Trade/" target="_blank" class="live-site-btn">
+  <!-- SADECE SİTE LİNKİ (uygulamayı açmaz) -->
+  <a href="https://abc2365.github.io/WORLI-TRADE-DOWNLOAD/" target="_blank" class="live-site-btn">
     <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-    https://abc2365.github.io/Worli-Trade/
+    https://abc2365.github.io/WORLI-TRADE-DOWNLOAD/
   </a>
 
   <footer>
@@ -205,8 +185,8 @@ function installApp() {
       deferredPrompt = null;
     });
   } else {
-    // Tarayıcı kurulumu desteklemiyorsa uygulamayı aç
-    window.location.href = 'app.html';
+    // Fallback: uygulamayı yeni sekmede aç (sadece desteklenmiyorsa)
+    window.open('app.html', '_blank');
   }
 }
 </script>
