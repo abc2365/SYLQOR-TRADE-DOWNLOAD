@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#050706">
 <meta name="description" content="SYLQOR-Trade - Grafikler, veri analizi ve akıllı ticaret araçları.">
 <link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./logo-sylqor.png">
+<link rel="apple-touch-icon" href="./logo.png">
 <title>SYLQOR-Trade | Akıllı Ticaret</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1264,21 +1264,21 @@ if (window.matchMedia('(hover: hover)').matches) {
 }
 
 /* PWA kurulum motoru */
-
 let deferredPrompt = null;
 
 window.addEventListener('beforeinstallprompt', (event) => {
+  // Tarayıcının otomatik mini kurulum penceresini engelle,
+  // kurulumu kullanıcının butonuna bağla.
   event.preventDefault();
   deferredPrompt = event;
 });
 
 window.addEventListener('appinstalled', () => {
   deferredPrompt = null;
-  console.log('SYLQOR-Trade başarıyla kuruldu.');
+  alert('SYLQOR-Trade cihazına kuruldu.');
 });
 
 /* Service Worker */
-
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js', { scope: './' })
@@ -1292,14 +1292,9 @@ if ('serviceWorker' in navigator) {
 }
 
 /* Cihaza uygun kurulum */
-
 async function installApp() {
   const isIOS =
     /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-  const isMobile =
-    /Android|iPad|iPhone|iPod/i.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
   const isStandalone =
@@ -1311,45 +1306,54 @@ async function installApp() {
     return;
   }
 
+  // beforeinstallprompt yalnızca destekleyen tarayıcılarda gelir.
   if (deferredPrompt) {
     const promptEvent = deferredPrompt;
     deferredPrompt = null;
 
-    await promptEvent.prompt();
+    try {
+      await promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
 
-    const choice = await promptEvent.userChoice;
-
-    if (choice && choice.outcome === 'accepted') {
-      console.log('SYLQOR-Trade kurulumu kabul edildi.');
+      if (choice?.outcome === 'accepted') {
+        console.log('Kullanıcı SYLQOR-Trade kurulumunu kabul etti.');
+      } else {
+        console.log('SYLQOR-Trade kurulumu kullanıcı tarafından ertelendi.');
+      }
+    } catch (error) {
+      console.error('Kurulum penceresi açılamadı:', error);
+      alert('Kurulum penceresi açılamadı. Tarayıcı menüsünden "Uygulamayı yükle" seçeneğini deneyebilirsin.');
     }
-
     return;
   }
 
   if (isIOS) {
     alert(
       "SYLQOR-Trade'i ana ekrana eklemek için:\n\n" +
-      "1. Safari'de bu sayfayı aç.\n" +
+      "1. Bu sayfayı Safari'de aç.\n" +
       "2. Paylaş düğmesine dokun.\n" +
       "3. 'Ana Ekrana Ekle' seçeneğini seç.\n" +
-      "4. Ekle'ye dokun."
+      "4. 'Ekle'ye dokun."
     );
     return;
   }
 
-  if (isMobile) {
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  if (isAndroid) {
     alert(
-      "Otomatik kurulum penceresi açılamadı.\n\n" +
-      "Chrome menüsünden 'Uygulamayı yükle' veya " +
+      "Otomatik kurulum penceresi şu anda kullanılamıyor.\n\n" +
+      "Chrome menüsünü açıp 'Uygulamayı yükle' veya " +
       "'Ana ekrana ekle' seçeneğini kullan."
     );
-  } else {
-    alert(
-      "Otomatik kurulum penceresi açılamadı.\n\n" +
-      "Chrome veya Edge menüsünden 'SYLQOR-Trade'i yükle' " +
-      "seçeneğini kullan."
-    );
+    return;
   }
+
+  alert(
+    "Otomatik kurulum penceresi şu anda kullanılamıyor.\n\n" +
+    "Chrome veya Edge menüsünden 'SYLQOR-Trade'i yükle' " +
+    "seçeneğini kullan.\n\n" +
+    "Not: Kurulum için sitenin HTTPS üzerinden açılması gerekir."
+  );
 }
 </script>
 
