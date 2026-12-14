@@ -1,6 +1,8 @@
+
 {
-  "name": "Worli-Trader",
-  "short_name": "Worli",
+  "name": "SYLQOR-Trade",
+  "short_name": "SYLQOR",
+  "description": "SYLQOR-Trade - Grafik ve veri analizi platformu.",
   "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
