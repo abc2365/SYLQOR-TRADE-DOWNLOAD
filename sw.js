@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'worli-trader-v1';
+const CACHE_NAME = 'sylqor-trade-v1';
 
 const APP_FILES = [
   './',
@@ -30,7 +30,10 @@ self.addEventListener('activate', (event) => {
     await Promise.all(
       keys
         .filter(key =>
-          key.startsWith('worli-trader-') &&
+          (
+            key.startsWith('worli-trader-') ||
+            key.startsWith('sylqor-trade-')
+          ) &&
           key !== CACHE_NAME
         )
         .map(key => caches.delete(key))
