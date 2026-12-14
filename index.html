@@ -1,179 +1,1272 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050706">
+<meta name="description" content="SYLQOR-Trade - Grafikler, veri analizi ve akıllı ticaret araçları.">
 <link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./logo.png">
-<title>Worli-Trade | İndir</title>
+<link rel="apple-touch-icon" href="./logo-sylqor.png">
+<title>SYLQOR-Trade | Akıllı Ticaret</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --bg: #000000; --text: #ffffff; --muted: #888888;
-  --accent-glow: rgba(122, 16, 16, 0.5); --discord: #5865F2;
-  --btn-green: #2ebd85; --btn-green-hover: #25a071;
+  --bg: #050706;
+  --panel: #0b100e;
+  --green: #00e6a0;
+  --green2: #00ad79;
+  --red: #ff3155;
+  --white: #f4f7f5;
+  --muted: #929b96;
+  --border: rgba(255,255,255,.10);
 }
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: var(--bg); color: var(--text); overflow-x: hidden;
-  background-image: radial-gradient(circle at 100% 50%, var(--accent-glow) 0%, transparent 40%);
-  background-repeat: no-repeat; background-attachment: fixed;
-  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="rgba(46,189,133,0.8)" stroke="white" stroke-width="2"/></svg>') 12 12, auto;
+  min-height: 100vh;
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(0,230,160,.09), transparent 45%),
+    radial-gradient(ellipse at 95% 65%, rgba(255,49,85,.07), transparent 35%),
+    #050706;
+  overflow-x: hidden;
+  cursor: none;
 }
-a, button { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="rgba(46,189,133,0.8)" stroke="white" stroke-width="2"/></svg>') 16 16, pointer; }
 
-#splash-screen { position: fixed; inset: 0; background: #000; z-index: 9999; display: flex; align-items: center; justify-content: center; transition: opacity 1s ease-in-out, visibility 1s; }
-#splash-screen.hide { opacity: 0; visibility: hidden; }
-#splash-screen img { width: 150px; border-radius: 20%; animation: pulseLogo 2s infinite alternate; }
-@keyframes pulseLogo { 0% { filter: drop-shadow(0 0 10px rgba(255,255,255,0.1)); transform: scale(0.95); } 100% { filter: drop-shadow(0 0 30px rgba(46, 189, 133, 0.4)); transform: scale(1.05); } }
+a, button {
+  color: inherit;
+  text-decoration: none;
+  cursor: none;
+}
 
-.container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; opacity: 0; transition: opacity 1s ease-in-out 0.5s; min-height: 100vh; }
-.container.show { opacity: 1; }
-.main-logo { width: 90px; border-radius: 20%; margin-bottom: 15px; filter: drop-shadow(0 0 20px rgba(255,255,255,0.2)); }
-h1 { font-size: 42px; font-weight: 800; letter-spacing: 4px; margin-bottom: 25px; text-transform: uppercase; padding: 10px 30px; border-radius: 16px; transition: all 0.3s ease; }
-h1:hover { background: rgba(255, 255, 255, 0.9); color: #000; box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3); transform: scale(1.05); }
+button {
+  border: none;
+}
 
-.discord-btn { display: inline-flex; align-items: center; gap: 10px; background: rgba(88, 101, 242, 0.1); border: 1px solid var(--discord); color: var(--text); padding: 10px 20px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 16px; margin-bottom: 40px; transition: all 0.3s ease; position: relative; overflow: hidden; }
-.discord-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transform: skewX(-20deg); animation: shine 3s infinite; }
-@keyframes shine { 0% { left: -100%; } 20% { left: 100%; } 100% { left: 100%; } }
-.discord-btn:hover { background: var(--discord); box-shadow: 0 0 30px rgba(88, 101, 242, 0.6); transform: translateY(-3px); }
-.discord-btn svg { width: 24px; height: 24px; fill: #fff; }
+/* Arka plan */
 
-.gallery-wrapper { position: relative; width: 100%; display: flex; align-items: center; margin-bottom: 40px; }
-.slider-container { display: flex; gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; width: 100%; padding: 10px 40px; scrollbar-width: none; }
-.slider-container::-webkit-scrollbar { display: none; }
-.slider-container img { height: 260px; width: auto; border-radius: 12px; border: 1px solid #333; scroll-snap-align: center; object-fit: cover; box-shadow: 0 10px 20px rgba(0,0,0,0.5); transition: border-color 0.3s, transform 0.3s; }
-.slider-container img:hover { border-color: #fff; transform: scale(1.02); cursor: zoom-in; }
-.gallery-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.8); border: 1px solid #444; color: #fff; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 10; font-size: 20px; transition: all 0.2s; }
-.gallery-arrow:hover { background: #fff; color: #000; }
-.arrow-left { left: -10px; } .arrow-right { right: -10px; }
+.background-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  opacity: .22;
+  background-image:
+    linear-gradient(rgba(0,230,160,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,230,160,.055) 1px, transparent 1px);
+  background-size: 55px 55px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
 
-#lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 10000; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; backdrop-filter: blur(5px); }
-#lightbox.on { display: flex; opacity: 1; }
-#lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 12px; border: 2px solid #333; transform: scale(0.9); transition: transform 0.3s; }
-#lightbox.on img { transform: scale(1); }
-.close-lightbox { position: absolute; top: 20px; right: 20px; background: #fff; color: #000; width: 40px; height: 40px; border-radius: 50%; border: none; font-size: 20px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.glow {
+  position: fixed;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(130px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: .13;
+}
 
-.download-section { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 100%; max-width: 800px; margin-bottom: 15px; }
-.dl-btn { background: var(--btn-green); color: #000; border: none; border-radius: 16px; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; transition: all 0.3s; text-decoration: none; width: 100%; }
-.dl-btn:hover { background: var(--btn-green-hover); transform: translateY(-4px); box-shadow: 0 10px 25px rgba(46, 189, 133, 0.4); }
-.dl-btn:active { transform: scale(0.97); }
-.dl-icon { width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; }
-.dl-icon svg { width: 28px; height: 28px; fill: #000; }
-.dl-text { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.dl-text span:first-child { font-size: 11px; font-weight: 700; text-transform: uppercase; opacity: 0.7; }
-.dl-text span:last-child { font-size: 16px; font-weight: 800; }
-.device-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
-.device-icon svg { width: 32px; height: 32px; fill: none; stroke: #000; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.glow-green {
+  background: var(--green);
+  top: 20%;
+  left: -250px;
+}
 
-.install-hint { display: flex; align-items: center; gap: 10px; background: rgba(46, 189, 133, 0.08); border: 1px solid rgba(46, 189, 133, 0.3); border-radius: 12px; padding: 12px 18px; margin-bottom: 30px; max-width: 600px; color: #ccc; font-size: 13px; line-height: 1.5; }
-.install-hint svg { width: 20px; height: 20px; stroke: var(--btn-green); fill: none; stroke-width: 2; flex-shrink: 0; }
-.install-hint b { color: var(--btn-green); }
+.glow-red {
+  background: var(--red);
+  right: -280px;
+  top: 45%;
+}
 
-.live-site-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(255, 255, 255, 0.05); border: 1px solid #444; color: #fff; padding: 14px 24px; border-radius: 12px; text-decoration: none; font-size: 14px; font-weight: 500; margin-bottom: 30px; transition: all 0.3s ease; }
-.live-site-btn:hover { background: #fff; color: #000; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(255, 255, 255, 0.15); }
-.live-site-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Özel mouse */
 
-footer { text-align: center; color: var(--muted); font-size: 12px; max-width: 600px; line-height: 1.5; }
-footer b { color: #ff5f56; }
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+}
 
-@media(max-width: 768px) {
-  h1 { font-size: 28px; padding: 5px 15px; }
-  .slider-container img { height: 200px; }
-  .download-section { grid-template-columns: 1fr; }
-  .dl-text { text-align: left; align-items: flex-start; margin-left: 10px; }
-  .arrow-left { left: 5px; } .arrow-right { right: 5px; }
-  .install-hint { font-size: 12px; padding: 10px 14px; }
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--green);
+}
+
+.cursor-ring {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(0,230,160,.75);
+  border-radius: 50%;
+  transition: width .2s, height .2s, background .2s;
+}
+
+.cursor-ring.active {
+  width: 48px;
+  height: 48px;
+  background: rgba(0,230,160,.08);
+}
+
+@media (hover: none) {
+  body, a, button { cursor: auto; }
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+/* Üst menü */
+
+header {
+  height: 88px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  border-bottom: 1px solid var(--border);
+  background: rgba(4,7,5,.78);
+  backdrop-filter: blur(18px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  transition: .3s ease;
+}
+
+.brand:hover {
+  background: white;
+  color: #050706;
+  transform: scale(1.04);
+  box-shadow: 0 0 25px rgba(255,255,255,.15);
+}
+
+.brand-name {
+  background: linear-gradient(100deg, #ff3155 5%, #ff3155 35%, #00e6a0 65%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 0 10px rgba(0,230,160,.25));
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+nav a {
+  color: #b7bfba;
+  font-size: 14px;
+  font-weight: 500;
+  transition: .25s;
+  padding: 12px 0;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--green);
+}
+
+.header-download {
+  padding: 13px 22px;
+  border: 1px solid var(--green);
+  border-radius: 30px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+  background: rgba(0,230,160,.04);
+}
+
+.header-download:hover {
+  color: #00150d;
+  background: var(--green);
+  box-shadow: 0 0 25px rgba(0,230,160,.3);
+}
+
+/* Ana bölüm */
+
+.hero {
+  max-width: 1450px;
+  min-height: 690px;
+  margin: auto;
+  padding: 65px 6% 45px;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 30px;
+  position: relative;
+}
+
+.hero-left {
+  position: relative;
+  z-index: 3;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border: 1px solid rgba(0,230,160,.25);
+  background: rgba(0,230,160,.055);
+  border-radius: 30px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 28px;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--green);
+}
+
+.hero h1 {
+  font-size: clamp(42px, 5.4vw, 76px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -4px;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  background: linear-gradient(100deg, #ff3155, #ff526d 35%, #00e6a0 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-description {
+  color: #a9b1ac;
+  max-width: 570px;
+  font-size: 17px;
+  line-height: 1.85;
+  margin-bottom: 30px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 550px;
+  margin-bottom: 34px;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255,255,255,.025);
+  color: #dce3df;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.feature:hover {
+  border-color: rgba(0,230,160,.5);
+  background: rgba(0,230,160,.06);
+  transform: translateY(-3px);
+}
+
+.feature-icon {
+  color: var(--green);
+  font-size: 20px;
+  min-width: 25px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.main-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 19px 27px;
+  border-radius: 13px;
+  color: #00150d;
+  background: linear-gradient(110deg, #00e6a0, #00b982);
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 0 30px rgba(0,230,160,.18);
+  transition: .3s;
+  animation: buttonGlow 3s infinite;
+}
+
+.main-download:hover {
+  transform: translateY(-5px) scale(1.025);
+  box-shadow: 0 12px 40px rgba(0,230,160,.35);
+}
+
+.main-download:active {
+  transform: scale(.96);
+}
+
+.download-symbol {
+  font-size: 23px;
+}
+
+.secondary-text {
+  color: #858f89;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@keyframes buttonGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,230,160,.13); }
+  50% { box-shadow: 0 0 32px rgba(0,230,160,.30); }
+}
+
+/* Logo alanı */
+
+.logo-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 450px;
+  perspective: 900px;
+}
+
+.logo-orbit {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(0,230,160,.13);
+  border-radius: 50%;
+  transform: rotateX(65deg) rotateZ(-20deg);
+  box-shadow: 0 0 40px rgba(0,230,160,.04);
+}
+
+.logo-orbit::before,
+.logo-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 35px;
+  border: 1px solid rgba(255,49,85,.13);
+  border-radius: 50%;
+}
+
+.logo-orbit::after {
+  inset: 75px;
+  border-color: rgba(0,230,160,.15);
+}
+
+.big-logo {
+  width: min(340px, 75%);
+  position: relative;
+  z-index: 2;
+  filter:
+    drop-shadow(0 0 16px rgba(0,230,160,.3))
+    drop-shadow(0 0 45px rgba(255,49,85,.12));
+  animation: logoFloat 5s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%,100% { transform: translateY(0) rotateY(-8deg); }
+  50% { transform: translateY(-13px) rotateY(8deg); }
+}
+
+.logo-caption {
+  position: absolute;
+  bottom: 28px;
+  color: #7d8982;
+  letter-spacing: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Dekoratif borsa çizgileri */
+
+.market-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: .22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  overflow: hidden;
+  transform: skewY(-13deg);
+}
+
+.market-candle {
+  width: 9px;
+  height: var(--height);
+  background: var(--color);
+  border-radius: 2px;
+  position: relative;
+  box-shadow: 0 0 12px var(--color);
+}
+
+.market-candle::before,
+.market-candle::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 22px;
+  background: var(--color);
+  left: 4px;
+}
+
+.market-candle::before { top: -20px; }
+.market-candle::after { bottom: -20px; }
+
+/* Tablet */
+
+.tablet-wrap {
+  position: absolute;
+  right: -30px;
+  top: 55px;
+  width: 48%;
+  max-width: 570px;
+  z-index: 1;
+  transform: rotate(-8deg) perspective(1000px) rotateY(-7deg);
+  filter: drop-shadow(0 25px 35px rgba(0,0,0,.65));
+}
+
+.tablet {
+  padding: 17px;
+  border-radius: 28px;
+  border: 2px solid #414a45;
+  background: linear-gradient(145deg, #202824, #080b09 45%, #1a211d);
+  box-shadow:
+    inset 0 0 0 2px #080a09,
+    0 0 35px rgba(0,230,160,.10);
+}
+
+.tablet-screen {
+  min-height: 370px;
+  background: #080d0b;
+  border: 1px solid #26352d;
+  border-radius: 17px;
+  overflow: hidden;
+  padding: 17px;
+}
+
+.tablet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #1c2922;
+}
+
+.tablet-brand {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tablet-brand span { color: var(--green); }
+
+.live-indicator {
+  color: var(--green);
+  font-size: 10px;
+}
+
+.coin-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0;
+}
+
+.coin-name {
+  color: #e7eee9;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.coin-price {
+  font-size: 21px;
+  font-weight: 800;
+  margin-top: 5px;
+}
+
+.coin-change {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chart {
+  height: 170px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-bottom: 1px solid #26352d;
+  background:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 35px 35px;
+  overflow: hidden;
+}
+
+.candle {
+  width: 7px;
+  height: var(--h);
+  background: var(--c);
+  border-radius: 1px;
+  position: relative;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--c), transparent 65%);
+}
+
+.candle::before,
+.candle::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 13px;
+  left: 2px;
+  background: var(--c);
+}
+
+.candle::before { top: -12px; }
+.candle::after { bottom: -12px; }
+
+.tablet-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.stat {
+  padding: 12px;
+  background: #101914;
+  border: 1px solid #25342b;
+  border-radius: 9px;
+}
+
+.stat small {
+  color: #8d9991;
+  display: block;
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.stat strong {
+  font-size: 13px;
+}
+
+.tablet-note {
+  text-align: center;
+  color: #718078;
+  font-size: 9px;
+  margin-top: 12px;
+}
+
+/* Alt bilgi */
+
+.trust-strip {
+  max-width: 1350px;
+  margin: 5px auto 65px;
+  padding: 20px 6%;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: #aab4ad;
+  font-size: 12px;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.trust-item span {
+  color: var(--green);
+  font-size: 19px;
+}
+
+/* Hakkında */
+
+.about {
+  max-width: 1150px;
+  margin: 0 auto 90px;
+  padding: 0 25px;
+  scroll-margin-top: 110px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading small {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.section-heading h2 {
+  font-size: 34px;
+  margin-top: 12px;
+  letter-spacing: -1px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 12px;
+  line-height: 1.8;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.about-card {
+  padding: 25px;
+  min-height: 180px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.01));
+  transition: .3s;
+}
+
+.about-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0,230,160,.4);
+}
+
+.about-card .icon {
+  font-size: 25px;
+  color: var(--green);
+  margin-bottom: 17px;
+}
+
+.about-card h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.about-card p {
+  font-size: 12px;
+  color: #929d96;
+  line-height: 1.8;
+}
+
+/* İndirme alanı */
+
+.download-area {
+  max-width: 1050px;
+  margin: 0 auto 90px;
+  padding: 42px 25px;
+  text-align: center;
+  border: 1px solid rgba(0,230,160,.25);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(0,230,160,.12), transparent 65%),
+    rgba(255,255,255,.018);
+  scroll-margin-top: 110px;
+}
+
+.download-area h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.download-area p {
+  color: #929d96;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.download-area .main-download {
+  min-width: 250px;
+}
+
+.install-hint {
+  max-width: 650px;
+  margin: 25px auto 0;
+  color: #9aa49e;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid var(--border);
+  color: #717d75;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+footer strong {
+  color: var(--red);
+}
+
+/* Açılış ekranı */
+
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  background: #030504;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity .8s ease, visibility .8s;
+}
+
+#splash-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splash-logo {
+  width: 115px;
+  animation: splashPulse 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes splashPulse {
+  from { filter: drop-shadow(0 0 10px rgba(0,230,160,.2)); transform: scale(.96); }
+  to { filter: drop-shadow(0 0 35px rgba(0,230,160,.55)); transform: scale(1.04); }
+}
+
+/* Mobil */
+
+@media(max-width: 1000px) {
+  header { padding: 0 4%; }
+  nav { gap: 17px; }
+  .tablet-wrap { right: -45px; width: 49%; opacity: .9; }
+  .hero { padding-left: 5%; padding-right: 5%; }
+}
+
+@media(max-width: 760px) {
+  body, a, button { cursor: auto; }
+
+  header {
+    height: auto;
+    min-height: 75px;
+    padding: 12px 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .brand { font-size: 20px; gap: 9px; }
+  .brand-icon { width: 39px; height: 39px; }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 25px;
+    padding: 8px 0 3px;
+  }
+
+  nav a { font-size: 12px; }
+
+  .header-download {
+    padding: 10px 13px;
+    font-size: 11px;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    padding: 50px 22px 20px;
+    gap: 5px;
+  }
+
+  .hero-left { width: 100%; }
+  .hero h1 { font-size: 48px; letter-spacing: -2.5px; }
+  .hero-description { font-size: 14px; }
+
+  .features { gap: 8px; }
+  .feature { padding: 11px 9px; font-size: 11px; }
+
+  .hero-actions { gap: 14px; }
+  .main-download { padding: 16px 20px; font-size: 13px; }
+
+  .logo-stage {
+    width: 100%;
+    min-height: 330px;
+    margin-top: 20px;
+  }
+
+  .logo-orbit { width: 300px; height: 300px; }
+  .big-logo { width: 230px; }
+  .logo-caption { bottom: 10px; }
+
+  .tablet-wrap {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 90%;
+    max-width: 440px;
+    margin: 0 auto 30px;
+    transform: rotate(-4deg);
+  }
+
+  .tablet-screen { min-height: 300px; }
+  .chart { height: 130px; }
+
+  .trust-strip { margin-bottom: 55px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .section-heading h2 { font-size: 27px; }
+  .download-area h2 { font-size: 24px; }
+}
+
+@media(max-width: 390px) {
+  .brand { font-size: 17px; }
+  .header-download { font-size: 10px; padding: 9px; }
+  nav { gap: 17px; }
+  nav a { font-size: 11px; }
+  .hero h1 { font-size: 40px; }
+  .feature { font-size: 10px; }
 }
 </style>
 </head>
+
 <body>
 
+<div class="background-grid"></div>
+<div class="glow glow-green"></div>
+<div class="glow glow-red"></div>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
 <div id="splash-screen">
-  <img src="logo.png" alt="Worli Logo">
+  <svg class="splash-logo" viewBox="0 0 220 220" role="img" aria-label="SYLQOR">
+    <defs>
+      <linearGradient id="metalSplash" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".35" stop-color="#aab5b0"/>
+        <stop offset=".58" stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#68736d"/>
+      </linearGradient>
+    </defs>
+    <rect x="5" y="5" width="210" height="210" rx="38" fill="#080d0a" stroke="#244b3b" stroke-width="3"/>
+    <path d="M160 36 L188 36 L188 64" fill="none" stroke="#00e6a0" stroke-width="9" stroke-linecap="round"/>
+    <path d="M183 40 L157 66" stroke="#00e6a0" stroke-width="8" stroke-linecap="round"/>
+    <path d="M165 66 C133 86 89 57 60 89 C33 119 67 145 111 139 C157 133 180 161 149 183 C126 201 83 185 56 171"
+      fill="none" stroke="#4a5550" stroke-width="29" stroke-linecap="round"/>
+    <path d="M165 62 C133 82 89 53 60 85 C33 115 67 141 111 135 C157 129 180 157 149 179 C126 197 83 181 56 167"
+      fill="none" stroke="url(#metalSplash)" stroke-width="21" stroke-linecap="round"/>
+    <g transform="translate(49 190)">
+      <rect x="0" y="-15" width="9" height="15" rx="2" fill="#00e6a0"/>
+      <rect x="17" y="-25" width="9" height="25" rx="2" fill="#00e6a0"/>
+      <rect x="34" y="-19" width="9" height="19" rx="2" fill="#ff3155"/>
+      <rect x="51" y="-34" width="9" height="34" rx="2" fill="#00e6a0"/>
+      <rect x="68" y="-27" width="9" height="27" rx="2" fill="#ff3155"/>
+      <rect x="85" y="-39" width="9" height="39" rx="2" fill="#00e6a0"/>
+    </g>
+  </svg>
 </div>
 
-<div id="lightbox">
-  <button class="close-lightbox" onclick="closeLightbox()">✕</button>
-  <img id="lightbox-img" src="" alt="Büyük Görsel">
-</div>
-
-<div class="container" id="main-content">
-  <img class="main-logo" src="logo.png" alt="Worli Logo">
-  <h1>Worli-Trade</h1>
-
-  <a href="https://discord.gg/WQvCx7CCR" target="_blank" class="discord-btn">
-    <svg viewBox="0 0 127.14 96.36"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>
-    WORLI-TRADEDİN
+<header>
+  <a href="#anasayfa" class="brand">
+    <svg class="brand-icon" viewBox="0 0 220 220" aria-label="SYLQOR logosu">
+      <defs>
+        <linearGradient id="metalHeader" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff"/>
+          <stop offset=".5" stop-color="#9da9a2"/>
+          <stop offset="1" stop-color="#fff"/>
+        </linearGradient>
+      </defs>
+      <rect x="5" y="5" width="210" height="210" rx="38" fill="#080d0a" stroke="#244b3b" stroke-width="3"/>
+      <path d="M160 36 L188 36 L188 64 M183 40 L157 66" fill="none" stroke="#00e6a0" stroke-width="9" stroke-linecap="round"/>
+      <path d="M165 62 C133 82 89 53 60 85 C33 115 67 141 111 135 C157 129 180 157 149 179 C126 197 83 181 56 167"
+        fill="none" stroke="url(#metalHeader)" stroke-width="21" stroke-linecap="round"/>
+      <g transform="translate(49 190)">
+        <rect x="0" y="-15" width="9" height="15" rx="2" fill="#00e6a0"/>
+        <rect x="17" y="-25" width="9" height="25" rx="2" fill="#00e6a0"/>
+        <rect x="34" y="-19" width="9" height="19" rx="2" fill="#ff3155"/>
+        <rect x="51" y="-34" width="9" height="34" rx="2" fill="#00e6a0"/>
+        <rect x="68" y="-27" width="9" height="27" rx="2" fill="#ff3155"/>
+        <rect x="85" y="-39" width="9" height="39" rx="2" fill="#00e6a0"/>
+      </g>
+    </svg>
+    <span class="brand-name">Sylqor-Trade</span>
   </a>
 
-  <div class="gallery-wrapper">
-    <button class="gallery-arrow arrow-left" onclick="scrollGallery(-1)">❮</button>
-    <div class="slider-container" id="gallery">
-      <img src="ss1.jpg" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/500x300/111/444?text=Grafik+(ss1)'">
-      <img src="ss2.jpg" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/500x300/111/444?text=Beyaz+Tema+(ss2)'">
-      <img src="ss3.jpg" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/500x300/111/444?text=Arama+(ss3)'">
-      <img src="ss4.jpg" onclick="openLightbox(this.src)" onerror="this.src='https://via.placeholder.com/500x300/111/444?text=Coinler+(ss4)'">
+  <nav>
+    <a href="#anasayfa" class="active">Ana Sayfa</a>
+    <a href="#hakkinda">Hakkında</a>
+    <a href="#indir">İndir</a>
+  </nav>
+
+  <a href="#indir" class="header-download">↓ &nbsp; Uygulamayı İndir</a>
+</header>
+
+<main>
+
+<section class="hero" id="anasayfa">
+
+  <div class="market-background" aria-hidden="true">
+    <span class="market-candle" style="--height:90px;--color:#00e6a0"></span>
+    <span class="market-candle" style="--height:130px;--color:#ff3155"></span>
+    <span class="market-candle" style="--height:65px;--color:#00e6a0"></span>
+    <span class="market-candle" style="--height:150px;--color:#00e6a0"></span>
+    <span class="market-candle" style="--height:110px;--color:#ff3155"></span>
+    <span class="market-candle" style="--height:180px;--color:#00e6a0"></span>
+    <span class="market-candle" style="--height:100px;--color:#00e6a0"></span>
+    <span class="market-candle" style="--height:155px;--color:#ff3155"></span>
+    <span class="market-candle" style="--height:210px;--color:#00e6a0"></span>
+    <span class="market-candle" style="--height:140px;--color:#00e6a0"></span>
+    <span class="market-candle" style="--height:190px;--color:#ff3155"></span>
+    <span class="market-candle" style="--height:230px;--color:#00e6a0"></span>
+    <span class="market-candle" style="--height:170px;--color:#00e6a0"></span>
+  </div>
+
+  <div class="hero-left">
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span>
+      YENİ NESİL TİCARET PLATFORMU
     </div>
-    <button class="gallery-arrow arrow-right" onclick="scrollGallery(1)">❯</button>
+
+    <h1>SYLQOR-<span>Trade</span></h1>
+
+    <p class="hero-description">
+      Grafikler, veri analizi ve ticaret araçlarını tek bir platformda
+      keşfedin. Piyasaları inceleyin, verileri değerlendirin ve
+      kendi kararlarınızı daha bilinçli şekilde verin.
+    </p>
+
+    <div class="features">
+      <div class="feature">
+        <span class="feature-icon">▥</span>
+        Gelişmiş Grafikler
+      </div>
+      <div class="feature">
+        <span class="feature-icon">ϟ</span>
+        Veri Analizi
+      </div>
+      <div class="feature">
+        <span class="feature-icon">◈</span>
+        Piyasa Takibi
+      </div>
+      <div class="feature">
+        <span class="feature-icon">⬡</span>
+        Ticaret Araçları
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#indir" class="main-download">
+        <span class="download-symbol">↓</span>
+        <span>SYLQOR-Trade İndir</span>
+      </a>
+
+      <div class="secondary-text">
+        Bilgisayar · Telefon · Tablet<br>
+        Tek platform, farklı cihazlar
+      </div>
+    </div>
   </div>
 
-  <!-- İNDİRME BUTONLARI: ARTIK app.html'E GİTMİYOR, KURULUMU TETİKLİYOR -->
-  <div class="download-section">
-    <button type="button" onclick="installApp('desktop')" class="dl-btn">
-      <div class="dl-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5l5 5 5-5m-5 5V3"/></svg></div>
-      <div class="dl-text"><span>PC / MAC</span><span>Bilgisayara İndir</span></div>
-      <div class="device-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
-    </button>
+  <div class="logo-stage">
+    <div class="logo-orbit"></div>
 
-    <button type="button" onclick="installApp('mobile')" class="dl-btn">
-      <div class="dl-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5l5 5 5-5m-5 5V3"/></svg></div>
-      <div class="dl-text"><span>iOS / ANDROID</span><span>Telefon / Tablet</span></div>
-      <div class="device-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
-    </button>
+    <svg class="big-logo" viewBox="0 0 220 220" role="img" aria-label="SYLQOR metalik S logosu">
+      <defs>
+        <linearGradient id="metalBig" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".25" stop-color="#9ca9a2"/>
+          <stop offset=".48" stop-color="#ffffff"/>
+          <stop offset=".7" stop-color="#858f89"/>
+          <stop offset="1" stop-color="#e9efeb"/>
+        </linearGradient>
+        <linearGradient id="greenEdge" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#00e6a0"/>
+          <stop offset="1" stop-color="#00a978"/>
+        </linearGradient>
+      </defs>
+
+      <rect x="5" y="5" width="210" height="210" rx="38"
+        fill="#080d0a" stroke="#244b3b" stroke-width="3"/>
+
+      <path d="M160 36 L188 36 L188 64 M183 40 L157 66"
+        fill="none" stroke="url(#greenEdge)" stroke-width="9" stroke-linecap="round"/>
+
+      <path d="M165 62 C133 82 89 53 60 85 C33 115 67 141 111 135 C157 129 180 157 149 179 C126 197 83 181 56 167"
+        fill="none" stroke="#38423d" stroke-width="30" stroke-linecap="round"/>
+
+      <path d="M165 58 C133 78 89 49 60 81 C33 111 67 137 111 131 C157 125 180 153 149 175 C126 193 83 177 56 163"
+        fill="none" stroke="url(#metalBig)" stroke-width="21" stroke-linecap="round"/>
+
+      <path d="M66 82 C87 63 112 70 132 74"
+        fill="none" stroke="white" stroke-width="3" opacity=".6"/>
+
+      <g transform="translate(49 190)">
+        <rect x="0" y="-15" width="9" height="15" rx="2" fill="#00e6a0"/>
+        <rect x="17" y="-25" width="9" height="25" rx="2" fill="#00e6a0"/>
+        <rect x="34" y="-19" width="9" height="19" rx="2" fill="#ff3155"/>
+        <rect x="51" y="-34" width="9" height="34" rx="2" fill="#00e6a0"/>
+        <rect x="68" y="-27" width="9" height="27" rx="2" fill="#ff3155"/>
+        <rect x="85" y="-39" width="9" height="39" rx="2" fill="#00e6a0"/>
+      </g>
+    </svg>
+
+    <div class="logo-caption">SYLQOR TECHNOLOGY</div>
   </div>
 
-  <!-- AÇIKLAMA -->
-  <div class="install-hint">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
-    <span><b>Nasıl İndirilir:</b> "İndir"e bastıktan sonra tarayıcın <b>"Yükle"</b> diye soracak. <b>"Yükle"</b>ye bas, uygulama masaüstüne/ana ekranına insin. Logon: <b>Worli-Trader</b></span>
+  <div class="tablet-wrap" aria-label="Örnek SYLQOR-Trade tablet arayüzü">
+    <div class="tablet">
+      <div class="tablet-screen">
+
+        <div class="tablet-top">
+          <div class="tablet-brand">SYLQOR-<span>Trade</span></div>
+          <div class="live-indicator">● ÖRNEK ARAYÜZ</div>
+        </div>
+
+        <div class="coin-info">
+          <div>
+            <div class="coin-name">₿ &nbsp; BTC / USDT</div>
+            <div class="coin-price">Bitcoin</div>
+          </div>
+          <div class="coin-change">Piyasa Grafiği</div>
+        </div>
+
+        <div class="chart">
+          <span class="candle" style="--h:35px;--c:#00c98b"></span>
+          <span class="candle" style="--h:55px;--c:#00c98b"></span>
+          <span class="candle" style="--h:28px;--c:#ff3155"></span>
+          <span class="candle" style="--h:70px;--c:#00c98b"></span>
+          <span class="candle" style="--h:45px;--c:#ff3155"></span>
+          <span class="candle" style="--h:80px;--c:#00c98b"></span>
+          <span class="candle" style="--h:65px;--c:#00c98b"></span>
+          <span class="candle" style="--h:38px;--c:#ff3155"></span>
+          <span class="candle" style="--h:95px;--c:#00c98b"></span>
+          <span class="candle" style="--h:73px;--c:#00c98b"></span>
+          <span class="candle" style="--h:50px;--c:#ff3155"></span>
+          <span class="candle" style="--h:110px;--c:#00c98b"></span>
+          <span class="candle" style="--h:85px;--c:#00c98b"></span>
+          <span class="candle" style="--h:65px;--c:#ff3155"></span>
+          <span class="candle" style="--h:120px;--c:#00c98b"></span>
+          <span class="candle" style="--h:95px;--c:#00c98b"></span>
+          <span class="candle" style="--h:135px;--c:#00c98b"></span>
+          <span class="candle" style="--h:105px;--c:#ff3155"></span>
+          <span class="candle" style="--h:145px;--c:#00c98b"></span>
+        </div>
+
+        <div class="tablet-stats">
+          <div class="stat">
+            <small>Grafik Araçları</small>
+            <strong>Teknik Görünüm</strong>
+          </div>
+          <div class="stat">
+            <small>Veri Analizi</small>
+            <strong>Piyasa İncelemesi</strong>
+          </div>
+        </div>
+
+        <div class="tablet-note">
+          Bu bölüm tanıtım amaçlı örnek arayüzdür.
+        </div>
+
+      </div>
+    </div>
   </div>
 
-  <!-- SADECE SİTE LİNKİ (uygulamayı açmaz) -->
-  <a href="https://abc2365.github.io/WORLI-TRADE-DOWNLOAD/" target="_blank" class="live-site-btn">
-    <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-    https://abc2365.github.io/WORLI-TRADE-DOWNLOAD/
-  </a>
+</section>
 
-  <footer>
-    <p><b>⚠️ Yasal Uyarı:</b> Worli-Trade kesinlikle gerçek al-sat, yatırım yapmanızı önermez. Sadece bilgi, eğitim ve deneme amaçlıdır.</p>
-  </footer>
+<div class="trust-strip">
+  <div class="trust-item"><span>◇</span> Modern Arayüz</div>
+  <div class="trust-item"><span>▥</span> Grafik Araçları</div>
+  <div class="trust-item"><span>ϟ</span> Veri İnceleme</div>
+  <div class="trust-item"><span>⌘</span> Çoklu Cihaz Desteği</div>
 </div>
+
+<section class="about" id="hakkinda">
+  <div class="section-heading">
+    <small>SYLQOR-TRADE HAKKINDA</small>
+    <h2>Tek Platformda Daha Fazla Kontrol</h2>
+    <p>
+      SYLQOR-Trade, finansal piyasaları takip etmeye ve verileri
+      incelemeye yardımcı olmak amacıyla tasarlanmış bir platformdur.
+    </p>
+  </div>
+
+  <div class="about-grid">
+
+    <div class="about-card">
+      <div class="icon">▥</div>
+      <h3>Grafik Araçları</h3>
+      <p>
+        Piyasa grafiklerini görüntülemek ve fiyat hareketlerini
+        incelemek için grafik arayüzü.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <div class="icon">⌁</div>
+      <h3>Veri Analizi</h3>
+      <p>
+        Uygulamada sunulan piyasa verilerini değerlendirmeye
+        yardımcı analiz araçları.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <div class="icon">ϟ</div>
+      <h3>Ticaret Araçları</h3>
+      <p>
+        Uygulamanın mevcut sürümünde bulunan ticaret ve
+        işlem arayüzleri.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <div class="icon">◈</div>
+      <h3>Piyasa Takibi</h3>
+      <p>
+        Desteklenen piyasalara ait bilgileri ve fiyat
+        hareketlerini takip etme imkânı.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <div class="icon">▣</div>
+      <h3>Modern Tasarım</h3>
+      <p>
+        Koyu tema, sade paneller ve farklı ekran boyutlarına
+        uyum sağlayan arayüz.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <div class="icon">⌘</div>
+      <h3>Cihaz Uyumluluğu</h3>
+      <p>
+        Destekleyen tarayıcılarda bilgisayar, telefon ve
+        tablet ana ekranına kurulabilen web uygulaması.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="download-area" id="indir">
+  <div class="section-heading">
+    <small>SYLQOR-TRADE</small>
+    <h2>Platformu Keşfetmeye Başla</h2>
+    <p>
+      Cihazına uygun şekilde SYLQOR-Trade uygulamasını kur.
+    </p>
+  </div>
+
+  <button class="main-download" type="button" onclick="installApp()">
+    <span class="download-symbol">↓</span>
+    <span>SYLQOR-Trade İndir</span>
+  </button>
+
+  <div class="install-hint">
+    Kurulum seçeneği tarayıcıya ve cihaza göre değişebilir.
+    iPhone ve iPad cihazlarında Safari üzerinden Paylaş
+    menüsündeki “Ana Ekrana Ekle” seçeneğini kullanabilirsin.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Yasal Bilgilendirme:</strong> SYLQOR-Trade finansal kararların
+  sorumluluğunu kullanıcıya bırakır. Yatırım tavsiyesi değildir.
+  İşlem özellikleri uygulamanın mevcut sürümüne ve desteklenen
+  hizmetlere bağlıdır.</p>
+  <p>© 2026 SYLQOR-Trade. Tüm hakları saklıdır.</p>
+</footer>
 
 <script>
+/* Açılış animasyonu */
+
 window.addEventListener('load', () => {
   setTimeout(() => {
     document.getElementById('splash-screen').classList.add('hide');
-    document.getElementById('main-content').classList.add('show');
-  }, 2000);
+  }, 1300);
 });
 
-function scrollGallery(direction) {
-  document.getElementById('gallery').scrollBy({ left: direction * 300, behavior: 'smooth' });
+/* Mouse efekti */
+
+const cursorDot = document.getElementById('cursorDot');
+const cursorRing = document.getElementById('cursorRing');
+
+if (window.matchMedia('(hover: hover)').matches) {
+  document.addEventListener('mousemove', (event) => {
+    cursorDot.style.left = event.clientX + 'px';
+    cursorDot.style.top = event.clientY + 'px';
+
+    cursorRing.style.left = event.clientX + 'px';
+    cursorRing.style.top = event.clientY + 'px';
+  });
+
+  document.querySelectorAll('a, button').forEach((element) => {
+    element.addEventListener('mouseenter', () => {
+      cursorRing.classList.add('active');
+    });
+
+    element.addEventListener('mouseleave', () => {
+      cursorRing.classList.remove('active');
+    });
+  });
 }
 
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightbox-img');
-function openLightbox(imgSrc) { lightboxImg.src = imgSrc; lightbox.classList.add('on'); }
-function closeLightbox() { lightbox.classList.remove('on'); }
-lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+/* PWA kurulum motoru */
 
-// === PWA KURULUM MOTORU ===
 let deferredPrompt = null;
 
-// Tarayıcının sunduğu gerçek PWA kurulum isteğini yakala.
 window.addEventListener('beforeinstallprompt', (event) => {
   event.preventDefault();
   deferredPrompt = event;
@@ -181,52 +1274,81 @@ window.addEventListener('beforeinstallprompt', (event) => {
 
 window.addEventListener('appinstalled', () => {
   deferredPrompt = null;
-  console.log('Worli-Trader başarıyla kuruldu.');
+  console.log('SYLQOR-Trade başarıyla kuruldu.');
 });
 
-// Service Worker: GitHub Pages üzerinde HTTPS ile çalışır.
+/* Service Worker */
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js', { scope: './' })
-      .then((registration) => console.log('Worli Service Worker hazır:', registration.scope))
-      .catch((error) => console.error('Service Worker kaydı başarısız:', error));
+      .then((registration) => {
+        console.log('SYLQOR Service Worker hazır:', registration.scope);
+      })
+      .catch((error) => {
+        console.error('Service Worker kaydı başarısız:', error);
+      });
   });
 }
 
-async function installApp(device) {
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+/* Cihaza uygun kurulum */
+
+async function installApp() {
+  const isIOS =
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+
+  const isMobile =
+    /Android|iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
     window.navigator.standalone === true;
 
   if (isStandalone) {
-    alert('Worli-Trader zaten cihazına kurulmuş.');
+    alert('SYLQOR-Trade zaten cihazına kurulmuş.');
     return;
   }
 
-  // Chrome, Edge ve destekleyen Android tarayıcılarında kurulum penceresini aç.
   if (deferredPrompt) {
     const promptEvent = deferredPrompt;
     deferredPrompt = null;
+
     await promptEvent.prompt();
+
     const choice = await promptEvent.userChoice;
+
     if (choice && choice.outcome === 'accepted') {
-      console.log('Kullanıcı Worli-Trader kurulumunu kabul etti.');
+      console.log('SYLQOR-Trade kurulumu kabul edildi.');
     }
+
     return;
   }
 
-  // iOS'ta web sayfası JavaScript ile kurulum penceresi açamaz.
   if (isIOS) {
-    alert("Worli-Trader'ı ana ekrana eklemek için:\n1. Safari’de bu sayfayı aç.\n2. Paylaş düğmesine dokun.\n3. “Ana Ekrana Ekle” seçeneğini seç.\n4. Ekle’ye dokun.");
+    alert(
+      "SYLQOR-Trade'i ana ekrana eklemek için:\n\n" +
+      "1. Safari'de bu sayfayı aç.\n" +
+      "2. Paylaş düğmesine dokun.\n" +
+      "3. 'Ana Ekrana Ekle' seçeneğini seç.\n" +
+      "4. Ekle'ye dokun."
+    );
     return;
   }
 
-  // beforeinstallprompt her tarayıcıda sunulmaz; app.html açmak kurulum değildir.
-  if (device === 'desktop') {
-    alert('Otomatik kurulum penceresi şu anda kullanılamıyor. Chrome veya Edge menüsünden “Worli-Trader’ı yükle” ya da “Uygulamayı yükle” seçeneğini kullan.');
+  if (isMobile) {
+    alert(
+      "Otomatik kurulum penceresi açılamadı.\n\n" +
+      "Chrome menüsünden 'Uygulamayı yükle' veya " +
+      "'Ana ekrana ekle' seçeneğini kullan."
+    );
   } else {
-    alert('Otomatik kurulum penceresi şu anda kullanılamıyor. Android’de Chrome menüsünü açıp “Uygulamayı yükle” veya “Ana ekrana ekle” seçeneğini kullan.');
+    alert(
+      "Otomatik kurulum penceresi açılamadı.\n\n" +
+      "Chrome veya Edge menüsünden 'SYLQOR-Trade'i yükle' " +
+      "seçeneğini kullan."
+    );
   }
 }
 </script>
