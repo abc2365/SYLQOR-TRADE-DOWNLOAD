@@ -2,13 +2,19 @@
 {
   "name": "SYLQOR-Trade",
   "short_name": "SYLQOR",
-  "description": "SYLQOR-Trade - Grafik ve veri analizi platformu.",
+  "description": "SYLQOR-Trade — Gerçek zamanlı grafik, veri analizi ve yapay zeka destekli piyasa takibi platformu.",
   "start_url": "./app.html",
   "scope": "./",
+  "id": "/",
   "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#000000",
   "theme_color": "#000000",
+  "lang": "tr",
+  "dir": "ltr",
+  "categories": ["finance", "productivity", "utilities"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./logo.png",
@@ -23,10 +29,26 @@
       "purpose": "any"
     },
     {
-      "src": "./logo.png",
+      "src": "./logo-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Bitcoin Grafiği",
+      "short_name": "BTC",
+      "description": "BTC/USDT grafiğini aç",
+      "url": "./app.html?sym=BTCUSDT",
+      "icons": [{ "src": "./logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Dolar/TL",
+      "short_name": "Dolar",
+      "description": "USD/TRY grafiğini aç",
+      "url": "./app.html?sym=USDTTRY",
+      "icons": [{ "src": "./logo.png", "sizes": "192x192" }]
     }
   ]
 }
